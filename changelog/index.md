@@ -10,6 +10,8 @@ As **20 releases mais recentes** (mais nova primeiro):
 
 | Versão | Data | Destaque | Saiba mais |
 |--------|------|----------|------------|
+| [v2026.12.2](/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor ou outra IA acessa agenda, chats e CRM com login OAuth | [Servidor MCP](/guide/integrations/mcp) |
+| [v2026.12.1](/changelog/2026/12/2026.12.1) | 21/12 | **Horário de acesso** — o usuário só usa a organização no intervalo definido; fora dele não recebe notificação | [Configurações](/guide/settings/#horario-de-acesso) |
 | [v2026.11.6](/changelog/2026/11/2026.11.6) | 23/11 | **Pasta compartilhada** — a equipe envia, organiza e abre arquivos do atendimento no mesmo lugar | [Pasta compartilhada](/guide/files/shared-folder) |
 | [v2026.11.5](/changelog/2026/11/2026.11.5) | 10/11 | **Mapa de poltronas** — desenho do ônibus, viagem e reserva ligada ao cliente | [Ônibus](/guide/bus/) |
 | [v2026.11.4](/changelog/2026/11/2026.11.4) | 10/11 | **Avaliações de chats finalizados** — nota, comentário e quem ficou sem avaliar, em Relatórios | [Relatórios](/guide/reports/#avaliacoes-de-chats-finalizados) |
@@ -28,15 +30,13 @@ As **20 releases mais recentes** (mais nova primeiro):
 | [v2026.10.27](/changelog/2026/10/2026.10.27) | 23/10 | **Canal, filtros e preço nos clientes por anúncio** — agrupar por canal; filtrar por tag e canal; valor na lista | [UTM](/guide/utm/#clientes-por-anuncio) |
 | [v2026.10.26](/changelog/2026/10/2026.10.26) | 23/10 | **Conteúdo de mensagens apagadas** — o texto original no histórico, esmaecido, se a organização ligar | [Chat](/guide/chat/interface#mensagens-apagadas) |
 | [v2026.10.25](/changelog/2026/10/2026.10.25) | 14/10 | **Tempo médio de resposta por atendente** — a média de cada pessoa no período, em Relatórios | [Relatórios](/guide/reports/#tempo-medio-de-resposta) |
-| [v2026.10.24](/changelog/2026/10/2026.10.24) | 14/10 | **Agendamentos só do profissional** — quem não vê todos fica só nos próprios compromissos | [Agenda](/guide/schedule/#quem-ve-os-agendamentos) |
-| [v2026.10.23](/changelog/2026/10/2026.10.23) | 14/10 | **Observação e cobrança judicializada** — nota interna e seletor de processo judicial no contrato; selo Judicial na lista | |
-[Ver todas as releases de novembro →](/changelog/2026/11/)
+[Ver todas as releases de dezembro →](/changelog/2026/12/)
 
 ## Onde navegar
 
 | Destino | Conteúdo |
 |---------|----------|
-| [Novembro 2026](/changelog/2026/11/) | Mês atual |
+| [Dezembro 2026](/changelog/2026/12/) | Mês atual |
 | [2026](/changelog/2026/) | Todos os meses do ano |
 | [2025](/changelog/2025/) | Histórico do ano anterior |
 | [Roadmap](/changelog/roadmap) | O que está planejado |

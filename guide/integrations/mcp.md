@@ -1,0 +1,81 @@
+# Servidor MCP
+
+Conecte Claude, Cursor ou outro cliente MCP à Interflow com login OAuth. Não é necessário gerar API Key.
+
+::: tip Acesso
+URL do servidor: `{API_URL}/mcp`  
+Conexões autorizadas: **Configurações → Conexões MCP**
+:::
+
+> Changelog: [v2026.12.2](/changelog/2026/12/2026.12.2)
+
+## Como conectar
+
+1. No cliente MCP, adicione um servidor remoto com a URL `https://v1.api.interflow.chat/mcp` (ou a URL da sua API + `/mcp`)
+2. O cliente abre o login da Interflow
+3. Escolha a organização e as permissões
+4. Leitura de clientes e agenda vem marcada; chats, CRM e escrita só entram se você autorizar
+
+A IA age como o membro que autorizou. Quem não tem **Ver todos os agendamentos** vê só a própria agenda. Quem não vê todos os clientes só revisa os seus no funil. Quem não vê todos os chats só lê e envia nas conversas a que já tem acesso.
+
+Se a conexão já existia, autorize de novo para liberar chats e CRM.
+
+## Permissões
+
+| Permissão | O que libera |
+|-----------|----------------|
+| Ler clientes / Ler agenda | Busca de clientes e consulta da agenda |
+| Criar clientes / Criar e alterar agendamentos | Cadastro e mudanças na agenda |
+| Ler conversas | Ver o chat vinculado ao agendamento e as mensagens da revisão de funil |
+| Enviar mensagens nos chats | Mandar texto para os agendados com conversa |
+| Revisar funil e conversas | Listar funis e revisar clientes de um estágio |
+| Mover clientes no funil | Mudar o estágio depois da revisão |
+
+## Ferramentas
+
+| Ferramenta | O que faz |
+|------------|-----------|
+| `search_customers` / `get_customer` / `create_customer` | Busca, consulta e cria cliente |
+| `list_schedules` / `list_services` / `list_providers` / `list_locations` | Lista agendas e cadastros |
+| `list_available_slots` | Calcula horários livres |
+| `list_appointments` / `get_appointment` | Lista e consulta agendamentos |
+| `create_appointment` / `reschedule_appointment` | Cria ou reagenda |
+| `update_appointment_status` / `cancel_appointment` | Confirma, conclui, marca falta ou cancela |
+| `list_appointment_chats` | Lista agendados e o chat vinculado. Período: `today`, `tomorrow`, `this_week`, `next_week`, ou `start_date`/`end_date`. Status padrão: `scheduled` e `confirmed` |
+| `send_appointment_message` | Envia texto no chat de um agendamento |
+| `send_appointment_messages` | Prévia e envio em lote para os agendados com chat. Só dispara com `confirm=true` |
+| `list_funnels` | Lista funis e estágios do CRM |
+| `review_funnel_stage` | Revisa até 10 clientes de um estágio, com mensagens recentes recortadas. Use `next_cursor` para o próximo lote |
+| `move_funnel_customer` | Move um cliente de estágio |
+| `move_funnel_customers` | Prévia e movimento em lote de até 10 clientes. Só move com `confirm=true` |
+
+## Mensagem para os agendados
+
+Peça, por exemplo, para avisar os clientes de amanhã. A IA lista quem tem chat, mostra a prévia e só envia depois da confirmação.
+
+- Só entra quem já tem conversa vinculada
+- Sem chat, o destinatário é pulado
+- No WhatsApp Oficial, texto livre depende da janela de 24h
+- O período usa o fuso da agenda
+
+## Revisão do funil
+
+Peça para revisar quem está em um estágio. A IA lê um lote pequeno de conversas, sugere quem muda e só move depois da confirmação.
+
+- Cada lote traz no máximo 10 clientes e até 30 mensagens recortadas
+- A revisão não substitui a [varredura do Jev](/guide/crm/funnel-scan)
+- Requisitos do estágio continuam valendo na hora de mover
+
+## Segurança
+
+- Login OAuth 2.1 com PKCE; a senha não vai para o cliente MCP
+- Token fica só no header `Authorization: Bearer`
+- Revogue o acesso em **Configurações → Conexões MCP**
+- Trocar a senha também encerra as conexões MCP
+
+## Relacionados
+
+- [Agenda](/guide/schedule/)
+- [Funis](/guide/crm/funnels)
+- [Varredura de funil](/guide/crm/funnel-scan)
+- [Chaves de API](/guide/integrations/api-keys)

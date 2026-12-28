@@ -236,6 +236,7 @@ function getSidebar(lang: string = '') {
           { text: 'Firecrawl', link: `${prefix}/guide/integrations/firecrawl` },
           { text: 'AWS S3', link: `${prefix}/guide/integrations/s3` },
           { text: lang === 'en' ? 'API Keys' : lang === 'es' ? 'Claves de API' : 'Chaves de API', link: `${prefix}/guide/integrations/api-keys` },
+          { text: lang === 'en' ? 'MCP server' : lang === 'es' ? 'Servidor MCP' : 'Servidor MCP', link: `${prefix}/guide/integrations/mcp` },
           { text: 'Webhooks', link: `${prefix}/guide/integrations/webhooks` }
         ]
       },
@@ -396,8 +397,17 @@ function getSidebar(lang: string = '') {
         collapsed: false,
         items: [
         {
-            text: lang === 'en' ? 'November' : lang === 'es' ? 'Noviembre' : 'Novembro',
+            text: lang === 'en' ? 'December' : lang === 'es' ? 'Diciembre' : 'Dezembro',
             collapsed: false,
+            items: [
+              { text: lang === 'en' ? 'Overview' : lang === 'es' ? 'Resumen' : 'Resumo', link: `${prefix}/changelog/2026/12/` },
+              { text: 'v2026.12.2', link: `${prefix}/changelog/2026/12/2026.12.2` },
+              { text: 'v2026.12.1', link: `${prefix}/changelog/2026/12/2026.12.1` },
+            ]
+          },
+        {
+            text: lang === 'en' ? 'November' : lang === 'es' ? 'Noviembre' : 'Novembro',
+            collapsed: true,
             items: [
               { text: lang === 'en' ? 'Overview' : lang === 'es' ? 'Resumen' : 'Resumo', link: `${prefix}/changelog/2026/11/` },
               { text: 'v2026.11.6', link: `${prefix}/changelog/2026/11/2026.11.6` },

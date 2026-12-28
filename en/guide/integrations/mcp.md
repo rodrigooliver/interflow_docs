@@ -1,0 +1,81 @@
+# MCP server
+
+Connect Claude, Cursor, or another MCP client to Interflow with OAuth login. You do not need to create an API key.
+
+::: tip Access
+Server URL: `{API_URL}/mcp`  
+Authorized connections: **Settings → MCP connections**
+:::
+
+> Changelog: [v2026.12.2](/en/changelog/2026/12/2026.12.2)
+
+## Connect
+
+1. In the MCP client, add a remote server with `https://v1.api.interflow.chat/mcp` (or your API URL + `/mcp`)
+2. The client opens the Interflow login
+3. Choose the organization and permissions
+4. Customer and calendar read access is preselected; chats, CRM, and write access are granted only if you allow them
+
+The AI acts as the member who authorized it. Members without **View all appointments** see only their own calendar. Members who cannot see all customers only review their own funnel cards. Members who cannot see all chats only read and send in conversations they can already access.
+
+If the connection already existed, authorize again to unlock chats and CRM.
+
+## Permissions
+
+| Permission | What it unlocks |
+|------------|-----------------|
+| Read customers / Read calendar | Customer search and calendar lookup |
+| Create customers / Create and update appointments | Customer records and calendar changes |
+| Read conversations | See the chat linked to an appointment and the messages used in funnel review |
+| Send chat messages | Send text to scheduled customers who already have a conversation |
+| Review funnel and conversations | List funnels and review customers in a stage |
+| Move customers in the funnel | Change the stage after review |
+
+## Tools
+
+| Tool | Purpose |
+|------|---------|
+| `search_customers` / `get_customer` / `create_customer` | Search, read, and create customers |
+| `list_schedules` / `list_services` / `list_providers` / `list_locations` | List calendars and related records |
+| `list_available_slots` | Compute free times |
+| `list_appointments` / `get_appointment` | List and read appointments |
+| `create_appointment` / `reschedule_appointment` | Create or reschedule |
+| `update_appointment_status` / `cancel_appointment` | Confirm, complete, mark no-show, or cancel |
+| `list_appointment_chats` | List scheduled customers and the linked chat. Period: `today`, `tomorrow`, `this_week`, `next_week`, or `start_date`/`end_date`. Default status: `scheduled` and `confirmed` |
+| `send_appointment_message` | Send text to one appointment chat |
+| `send_appointment_messages` | Preview and bulk-send to scheduled customers with a chat. Sends only with `confirm=true` |
+| `list_funnels` | List CRM funnels and stages |
+| `review_funnel_stage` | Review up to 10 customers in a stage, with clipped recent messages. Use `next_cursor` for the next batch |
+| `move_funnel_customer` | Move one customer to another stage |
+| `move_funnel_customers` | Preview and move up to 10 customers. Moves only with `confirm=true` |
+
+## Message scheduled customers
+
+Ask, for example, to notify tomorrow's customers. The AI lists who has a chat, shows a preview, and sends only after confirmation.
+
+- Only customers who already have a linked conversation are included
+- Customers without a chat are skipped
+- Official WhatsApp free text depends on the 24-hour window
+- The period uses the calendar timezone
+
+## Funnel review
+
+Ask to review everyone in a stage. The AI reads a small batch of conversations, suggests who should move, and changes the stage only after confirmation.
+
+- Each batch returns at most 10 customers and up to 30 clipped messages
+- Review does not replace the [Jev scan](/en/guide/crm/funnel-scan)
+- Stage entry requirements still apply when moving
+
+## Security
+
+- OAuth 2.1 login with PKCE; the password is never sent to the MCP client
+- The token is sent only in the `Authorization: Bearer` header
+- Revoke access in **Settings → MCP connections**
+- Changing the password also ends MCP connections
+
+## Related
+
+- [Calendar](/en/guide/schedule/)
+- [Funnels](/en/guide/crm/funnels)
+- [Funnel scan](/en/guide/crm/funnel-scan)
+- [API Keys](/en/guide/integrations/api-keys)

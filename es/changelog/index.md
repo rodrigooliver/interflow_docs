@@ -10,6 +10,8 @@ Las **20 releases más recientes** (la más nueva primero):
 
 | Versión | Fecha | Destacado | Más info |
 |---------|-------|-----------|----------|
+| [v2026.12.2](/es/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor u otra IA accede a agenda, chats y CRM con inicio de sesión OAuth | [Servidor MCP](/es/guide/integrations/mcp) |
+| [v2026.12.1](/es/changelog/2026/12/2026.12.1) | 21/12 | **Horario de acceso** — el usuario solo usa la organización en el intervalo definido; fuera de él no recibe notificaciones | [Configuración](/es/guide/settings/#horario-de-acceso) |
 | [v2026.11.6](/es/changelog/2026/11/2026.11.6) | 23/11 | **Carpeta compartida** — el equipo envía, organiza y abre archivos de atención en el mismo lugar | [Carpeta compartida](/es/guide/files/shared-folder) |
 | [v2026.11.5](/es/changelog/2026/11/2026.11.5) | 10/11 | **Mapa de asientos** — dibujo del autobús, viaje y reserva ligada al cliente | [Autobuses](/es/guide/bus/) |
 | [v2026.11.4](/es/changelog/2026/11/2026.11.4) | 10/11 | **Evaluaciones de chats finalizados** — nota, comentario y quién quedó sin evaluar, en Informes | [Informes](/es/guide/reports/#evaluaciones-de-chats-finalizados) |
@@ -28,15 +30,13 @@ Las **20 releases más recientes** (la más nueva primero):
 | [v2026.10.27](/es/changelog/2026/10/2026.10.27) | 23/10 | **Canal, filtros y precio en clientes por anuncio** — agrupar por canal; filtrar por tag y canal; valor en la lista | [UTM](/es/guide/utm/#clientes-por-anuncio) |
 | [v2026.10.26](/es/changelog/2026/10/2026.10.26) | 23/10 | **Contenido de mensajes eliminados** — el texto original en el historial, desvanecido, si la organización lo activa | [Chat](/es/guide/chat/interface#mensajes-eliminados) |
 | [v2026.10.25](/es/changelog/2026/10/2026.10.25) | 14/10 | **Tiempo medio de respuesta por agente** — el promedio de cada persona en el período, en Informes | [Informes](/es/guide/reports/#tiempo-medio-de-respuesta) |
-| [v2026.10.24](/es/changelog/2026/10/2026.10.24) | 14/10 | **Citas solo del profesional** — quien no ve todas se queda en sus propios compromisos | [Agenda](/es/guide/schedule/#quien-ve-las-citas) |
-| [v2026.10.23](/es/changelog/2026/10/2026.10.23) | 14/10 | **Observación y cobro judicializado** — nota interna y selector de proceso judicial en el contrato; etiqueta Judicial en la lista | |
-[Ver todas las releases de noviembre →](/es/changelog/2026/11/)
+[Ver todas las releases de diciembre →](/es/changelog/2026/12/)
 
 ## Dónde navegar
 
 | Destino | Contenido |
 |---------|-----------|
-| [Noviembre 2026](/es/changelog/2026/11/) | Mes actual |
+| [Diciembre 2026](/es/changelog/2026/12/) | Mes actual |
 | [2026](/es/changelog/2026/) | Todos los meses del año |
 | [2025](/es/changelog/2025/) | Histórico del año anterior |
 | [Roadmap](/es/changelog/roadmap) | Lo que está planificado |

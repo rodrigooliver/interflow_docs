@@ -10,6 +10,8 @@ The **20 most recent releases** (newest first):
 
 | Version | Date | Highlight | Learn more |
 |---------|------|-----------|------------|
+| [v2026.12.2](/en/changelog/2026/12/2026.12.2) | Dec 28 | **MCP server** — Claude, Cursor, or another AI accesses calendar, chats, and CRM with OAuth login | [MCP server](/en/guide/integrations/mcp) |
+| [v2026.12.1](/en/changelog/2026/12/2026.12.1) | Dec 21 | **Access hours** — the user may use the organization only in the set interval; outside it they get no notifications | [Settings](/en/guide/settings/#access-hours) |
 | [v2026.11.6](/en/changelog/2026/11/2026.11.6) | Nov 23 | **Shared folder** — the team uploads, organizes, and opens support files in one place | [Shared folder](/en/guide/files/shared-folder) |
 | [v2026.11.5](/en/changelog/2026/11/2026.11.5) | Nov 10 | **Bus seat map** — draw the bus, open a trip, and hold a seat for a customer | [Buses](/en/guide/bus/) |
 | [v2026.11.4](/en/changelog/2026/11/2026.11.4) | Nov 10 | **Ratings of closed chats** — score, comment, and who did not rate, in Reports | [Reports](/en/guide/reports/#ratings-of-closed-chats) |
@@ -28,15 +30,13 @@ The **20 most recent releases** (newest first):
 | [v2026.10.27](/en/changelog/2026/10/2026.10.27) | Oct 23 | **Channel, filters, and sale price on customers by ad** — group by channel; filter by tag and channel; value on the list | [UTM](/en/guide/utm/#customers-by-ad) |
 | [v2026.10.26](/en/changelog/2026/10/2026.10.26) | Oct 23 | **Deleted message content** — original text in the history, faded, if the organization turns it on | [Chat](/en/guide/chat/interface#deleted-messages) |
 | [v2026.10.25](/en/changelog/2026/10/2026.10.25) | Oct 14 | **Average response time by agent** — each person's average for the period, in Reports | [Reports](/en/guide/reports/#average-response-time) |
-| [v2026.10.24](/en/changelog/2026/10/2026.10.24) | Oct 14 | **Appointments for the professional only** — anyone who cannot see all stays on their own bookings | [Schedule](/en/guide/schedule/#who-sees-appointments) |
-| [v2026.10.23](/en/changelog/2026/10/2026.10.23) | Oct 14 | **Notes and a charge in legal proceedings** — internal note and legal-proceedings selector on the contract; Legal badge on the list | |
-[See all November releases →](/en/changelog/2026/11/)
+[See all December releases →](/en/changelog/2026/12/)
 
 ## Where to browse
 
 | Destination | Content |
 |-------------|---------|
-| [November 2026](/en/changelog/2026/11/) | Current month |
+| [December 2026](/en/changelog/2026/12/) | Current month |
 | [2026](/en/changelog/2026/) | All months this year |
 | [2025](/en/changelog/2025/) | Previous year |
 | [Roadmap](/en/changelog/roadmap) | What is planned next |

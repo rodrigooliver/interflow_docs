@@ -265,6 +265,20 @@ El menú financiero está oculto para perfiles no administrativos.
 | `manager` | Solo lectura |
 | `financial` | Acceso total |
 
+## Horario de acceso
+
+En **Configuración → Usuarios**, el administrador define, por persona, el intervalo en el que puede usar la organización (por ejemplo, de 08:00 a 18:00).
+
+Fuera de ese intervalo:
+
+- El uso de la organización queda bloqueado, con un aviso en pantalla
+- La sesión sigue activa
+- No se envían notificaciones push
+
+La restricción vale para esa organización. Las claves de API y el superadmin no entran en esta regla.
+
+> Changelog: [v2026.12.1](/es/changelog/2026/12/2026.12.1)
+
 ## Configuraciones de Equipos
 
 Gestiona equipos, miembros y la **distribución automática por rodizio** en **Configuraciones → Equipos**.

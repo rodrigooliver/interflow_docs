@@ -265,6 +265,20 @@ Financial menu is hidden for non-administrative profiles.
 | `manager` | Read-only |
 | `financial` | Full access |
 
+## Access hours
+
+Under **Settings → Users**, an administrator sets, per person, the interval when they may use the organization (for example, 08:00 to 18:00).
+
+Outside that interval:
+
+- Use of the organization is blocked, with a notice on screen
+- The session stays active
+- Push notifications are not sent
+
+The restriction applies to that organization. API keys and superadmin are not subject to this rule.
+
+> Changelog: [v2026.12.1](/en/changelog/2026/12/2026.12.1)
+
 ## Team Settings
 
 Manage teams, members, and **automatic round-robin distribution** under **Settings → Teams**.

@@ -17,3 +17,4 @@ La clave secreta suele mostrarse **una sola vez**.
 
 - [API](/es/api/)
 - [Enviar mensaje](/es/api/messages/send)
+- [Servidor MCP](/es/guide/integrations/mcp)

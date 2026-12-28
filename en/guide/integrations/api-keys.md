@@ -17,3 +17,4 @@ Secret keys are usually shown **only once**. Revoke and recreate if lost.
 
 - [API intro](/en/api/)
 - [Send message](/en/api/messages/send)
+- [MCP server](/en/guide/integrations/mcp)

@@ -313,6 +313,20 @@ Usuários com perfil limitado têm acesso restrito aos filtros do sistema.
 - Apenas usuários com permissões adequadas podem utilizar filtros
 - Maior controle de permissões e segurança
 
+## Horário de acesso
+
+Em **Configurações → Usuários**, o administrador define, por pessoa, o intervalo em que ela pode usar a organização (por exemplo, das 08:00 às 18:00).
+
+Fora desse intervalo:
+
+- O uso da organização fica bloqueado, com um aviso na tela
+- A sessão continua ativa
+- Notificações push não são enviadas
+
+A restrição vale para aquela organização. Chaves de API e o superadmin não entram nessa regra.
+
+> Changelog: [v2026.12.1](/changelog/2026/12/2026.12.1)
+
 ## Configurações de Equipes
 
 Gerencie equipes, membros e a **distribuição automática por rodízio** em **Configurações → Equipes**.

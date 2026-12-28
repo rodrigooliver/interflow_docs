@@ -30,3 +30,4 @@ A chave secreta costuma ser exibida **apenas uma vez**. Se perder, revogue e cri
 - [API — Introdução](/api/)
 - [Autenticação](/api/authentication)
 - [Enviar mensagem](/api/messages/send)
+- [Servidor MCP](/guide/integrations/mcp)
