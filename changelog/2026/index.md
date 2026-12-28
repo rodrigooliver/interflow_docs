@@ -5,7 +5,7 @@ Todas as atualizações da plataforma Interflow em 2026.
 ## Meses
 
 ### Dezembro
-- [Dezembro 2026](/changelog/2026/12/) - 2 releases, 4 funcionalidades, 3 correções
+- [Dezembro 2026](/changelog/2026/12/) - 3 releases, 5 funcionalidades, 4 correções
 
 ### Novembro
 - [Novembro 2026](/changelog/2026/11/) - 6 releases, 6 funcionalidades

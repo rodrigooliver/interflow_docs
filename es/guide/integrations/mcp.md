@@ -7,7 +7,7 @@ URL del servidor: `{API_URL}/mcp`
 Conexiones autorizadas: **Configuración → Conexiones MCP**
 :::
 
-> Changelog: [v2026.12.2](/es/changelog/2026/12/2026.12.2)
+> Changelog: [v2026.12.3](/es/changelog/2026/12/2026.12.3)
 
 ## Cómo conectar
 
@@ -20,15 +20,17 @@ La IA actúa como el miembro que autorizó. Quien no tiene **Ver todos los agend
 
 Si la conexión ya existía, autorice de nuevo para liberar chats, CRM y los nuevos módulos.
 
+Las tools de negocio del Copilot y del MCP salen del mismo catálogo. Las tools de pantalla, como `read_page` y `click_page`, siguen solo en el Copilot.
+
 ## Permisos
 
 | Permiso | Qué libera |
 |---------|------------|
 | Leer clientes / Leer agenda | Búsqueda de clientes y consulta de la agenda |
 | Crear clientes / Crear y modificar citas | Alta de clientes y cambios en la agenda |
-| Leer conversaciones | Ver el chat vinculado a la cita y los mensajes de la revisión del embudo |
-| Enviar mensajes en los chats | Enviar texto a los citados, incluso creando el chat por el número |
-| Revisar embudo y conversaciones | Listar embudos y revisar clientes de una etapa |
+| Leer conversaciones | Bandeja, lectura de chat y mensajes de la revisión del embudo |
+| Enviar mensajes en los chats | Enviar o programar texto, incluso creando el chat por el número |
+| Revisar embudo y conversaciones | Listar embudos, revisar una etapa y consultar la cola de barrido |
 | Mover clientes en el embudo | Cambiar la etapa después de la revisión |
 | Leer / modificar tareas | Consultar, crear, editar y eliminar tareas |
 | Leer / modificar finanzas | Consultar cajas, lanzamientos e informes; la escritura pide confirmación |
@@ -40,35 +42,66 @@ Si la conexión ya existía, autorice de nuevo para liberar chats, CRM y los nue
 
 ## Herramientas
 
+Las escrituras sensibles devuelven una vista previa. La IA llama de nuevo con `confirm=true` solo después de la confirmación.
+
+### Cuenta, clientes y tags
+
 | Herramienta | Qué hace |
 |-------------|----------|
 | `get_current_user` | Muestra el miembro conectado, el rol, el `provider_id` y si ve toda la agenda |
-| `search_customers` / `get_customer` / `create_customer` | Busca, consulta y crea clientes |
+| `search_customers` / `list_customers` / `get_customer` / `create_customer` / `update_customer` | Busca, lista, consulta, crea y actualiza clientes |
+| `list_customer_fields` | Lista campos estándar y personalizados, con el valor actual |
+| `list_tags` / `list_customer_tags` / `create_tag` / `update_tag` / `delete_tag` | Tags de la organización. La eliminación solo ocurre con `confirm=true` |
+| `add_customer_tag` / `remove_customer_tag` | Vincula o quita una tag del cliente |
+
+### Agenda
+
+| Herramienta | Qué hace |
+|-------------|----------|
 | `list_schedules` / `list_services` / `list_providers` / `list_locations` | Lista agendas y cadastros |
 | `list_available_slots` | Calcula horarios libres. Si no hay cupo, devuelve `reason`: `sem_horario_configurado`, `dia_lotado` o `agenda_fechada` |
 | `list_appointments` / `get_appointment` | Lista y consulta citas. Fechas en `YYYY-MM-DD`, inclusivas, en el huso de la agenda. Acepta `page`, `order` y `mine` |
-| `create_appointment` / `reschedule_appointment` | Crea o reagenda. Fuera del horario, solo sigue con `force=true`. La respuesta dice si el cliente fue avisado |
-| `update_appointment_status` / `cancel_appointment` | Confirma, concluye, marca falta o cancela, e informa si el cliente fue avisado |
-| `list_appointment_chats` | Lista citados, el chat vinculado y si se puede crear conversación por el teléfono. Período: `today`, `tomorrow`, `this_week`, `next_week`, o `start_date`/`end_date`. Estado predeterminado: `scheduled` y `confirmed` |
-| `list_whatsapp_channels` | Lista canales de WhatsApp, incluso desconectados, con orientación para reconectar |
-| `send_appointment_message` | Envía texto al cliente de la cita. Sin chat, pide `channel_id` y reutiliza una conversación abierta de ese número |
-| `send_appointment_messages` | Vista previa y envío masivo. Sin chat, exige `channel_id`. Solo envía con `confirm=true` |
-| `list_funnels` | Lista embudos y etapas del CRM |
-| `review_funnel_stage` | Revisa hasta 10 clientes de una etapa, con mensajes recientes recortados. Use `next_cursor` para el siguiente lote |
-| `move_funnel_customer` | Vista previa y movimiento de un cliente. Solo mueve con `confirm=true` |
-| `move_funnel_customers` | Vista previa y movimiento de hasta 10 clientes. Solo mueve con `confirm=true` |
-| `list_customers` / `list_customer_fields` / `update_customer` | Lista clientes y campos, y actualiza la ficha |
-| `list_tags` / `create_tag` / `add_customer_tag` | Tags de la organización y vínculo con el cliente |
-| `list_inbox_chats` / `read_chat` / `send_chat_message` | Bandeja, lectura y envío en el chat |
-| `list_tasks` / `create_task` / `update_task` / `delete_task` | Tareas. La eliminación solo ocurre con `confirm=true` |
-| `finance_list_transactions` / `finance_create_transaction` | Finanzas. Las escrituras piden `confirm=true` |
-| `list_channels` / `disconnect_channel` / `delete_channel` | Canales. Desconectar y eliminar piden `confirm=true` |
-| `list_flows` / `create_flow` / `save_flow_draft` | Flujos. Las escrituras piden `confirm=true` |
-| `list_ai_agents` / `create_ai_agent` / `update_ai_agent` | Agentes de IA |
-| `invite_member` / `send_member_invite` | Invitación de miembro. Solo envía con `confirm=true` |
-| `search_deployments` / `create_deployment` | Solicitudes de implantación |
+| `create_appointment` / `update_appointment` / `reschedule_appointment` | Crea, edita o reagenda. Fuera del horario, solo sigue con `force=true`. La respuesta dice si el cliente fue avisado |
+| `update_appointment_status` / `cancel_appointment` / `delete_appointment` | Confirma, concluye, marca falta, cancela o elimina. La eliminación solo ocurre con `confirm=true` |
 
-Las tools de negocio del Copilot entran en este catálogo. Las tools de pantalla, como `read_page` y `click_page`, siguen solo en el Copilot.
+### Conversaciones
+
+| Herramienta | Qué hace |
+|-------------|----------|
+| `list_inbox_chats` / `find_chats` / `list_customer_chats` | Lista la bandeja, busca por nombre y muestra los chats del cliente |
+| `read_chat` / `search_chat` | Lee o busca mensajes. Sin `limit`, devuelve solo el total |
+| `send_chat_message` / `schedule_chat_message` | Envía ahora o programa texto en el chat |
+| `list_appointment_chats` | Lista citados, el chat vinculado y si se puede crear conversación por el teléfono |
+| `list_whatsapp_channels` | Lista canales de WhatsApp, incluso desconectados, con orientación para reconectar |
+| `send_appointment_message` | Envía texto al cliente de la cita. Sin chat, pide `channel_id` |
+| `send_appointment_messages` | Vista previa y envío masivo. Sin chat, exige `channel_id`. Solo envía con `confirm=true` |
+
+### CRM
+
+| Herramienta | Qué hace |
+|-------------|----------|
+| `list_funnels` / `crm_search_customers` | Lista embudos y busca clientes en el embudo |
+| `review_funnel_stage` | Revisa hasta 10 clientes de una etapa, con mensajes recientes recortados. Use `next_cursor` para el siguiente lote |
+| `move_funnel_customer` / `move_funnel_customers` | Vista previa y movimiento. Solo mueve con `confirm=true` |
+| `crm_open_stage_scan` / `crm_enqueue_stage_scan` | Consulta o abre la cola de barrido. La apertura pide `confirm=true` |
+
+### Tareas, finanzas y operación
+
+| Herramienta | Qué hace |
+|-------------|----------|
+| `list_task_projects` / `list_tasks` / `tasks_get` / `tasks_report` | Proyectos, lista, ficha e informe de tareas |
+| `create_task` / `update_task` / `delete_task` | Crea, edita o elimina una tarea. La eliminación solo ocurre con `confirm=true` |
+| `finance_list_accounts` / `finance_list_transactions` / `finance_report` | Cajas, lanzamientos e informe |
+| `finance_list_categories` / `finance_list_cost_centers` / `finance_list_payment_methods` / `finance_search_customers` | Cadastros usados en el lanzamiento |
+| `finance_create_transaction` / `finance_update_transaction` / `finance_post_transaction` / `finance_delete_transaction` | Crea, modifica, da de baja o elimina. Solo sigue con `confirm=true` |
+| `list_channels` / `prepare_channel` / `start_channel` / `waha_qr` / `waha_pairing_code` | Lista e inicia la conexión de un canal |
+| `disconnect_channel` / `delete_channel` | Desconecta o elimina. Solo sigue con `confirm=true` |
+| `list_flows` / `get_flow` / `create_flow` / `save_flow_draft` | Lista, lee, crea y guarda el borrador. Las escrituras piden `confirm=true` |
+| `list_ai_agents` / `list_agents` / `get_agent` / `list_flow_agents` | Lista y lee agentes de IA |
+| `create_ai_agent` / `update_ai_agent` | Crea o edita un agente. Solo graba con `confirm=true` |
+| `find_org_member` / `list_invite_teams` / `list_member_inbox` / `explain_member_inbox` | Miembros, equipos y bandeja de otro usuario |
+| `invite_member` / `send_member_invite` | Invitación de miembro. Solo envía con `confirm=true` |
+| `search_deployments` / `deployment_credits` / `quote_deployment` / `create_deployment` | Solicitudes de implantación. La creación pide `confirm=true` |
 
 ## Mensaje a los citados
 

@@ -10,6 +10,7 @@ The **20 most recent releases** (newest first):
 
 | Version | Date | Highlight | Learn more |
 |---------|------|-----------|------------|
+| [v2026.12.3](/en/changelog/2026/12/2026.12.3) | Dec 28 | **Shared MCP catalog** — Claude, Cursor, or another AI operates tasks, finance, inbox, and the other business modules | [MCP server](/en/guide/integrations/mcp) |
 | [v2026.12.2](/en/changelog/2026/12/2026.12.2) | Dec 28 | **MCP server** — Claude, Cursor, or another AI accesses calendar, chats, and CRM with OAuth login | [MCP server](/en/guide/integrations/mcp) |
 | [v2026.12.1](/en/changelog/2026/12/2026.12.1) | Dec 21 | **Access hours** — the user may use the organization only in the set interval; outside it they get no notifications | [Settings](/en/guide/settings/#access-hours) |
 | [v2026.11.6](/en/changelog/2026/11/2026.11.6) | Nov 23 | **Shared folder** — the team uploads, organizes, and opens support files in one place | [Shared folder](/en/guide/files/shared-folder) |
@@ -29,7 +30,6 @@ The **20 most recent releases** (newest first):
 | [v2026.10.28](/en/changelog/2026/10/2026.10.28) | Oct 23 | **Groups on quick filters** — one-level submenu; the group only opens, the inner item cuts the queue | [Filters](/en/guide/chat/filters#groups-on-quick-filters) |
 | [v2026.10.27](/en/changelog/2026/10/2026.10.27) | Oct 23 | **Channel, filters, and sale price on customers by ad** — group by channel; filter by tag and channel; value on the list | [UTM](/en/guide/utm/#customers-by-ad) |
 | [v2026.10.26](/en/changelog/2026/10/2026.10.26) | Oct 23 | **Deleted message content** — original text in the history, faded, if the organization turns it on | [Chat](/en/guide/chat/interface#deleted-messages) |
-| [v2026.10.25](/en/changelog/2026/10/2026.10.25) | Oct 14 | **Average response time by agent** — each person's average for the period, in Reports | [Reports](/en/guide/reports/#average-response-time) |
 [See all December releases →](/en/changelog/2026/12/)
 
 ## Where to browse

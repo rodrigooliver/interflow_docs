@@ -10,6 +10,7 @@ As **20 releases mais recentes** (mais nova primeiro):
 
 | Versão | Data | Destaque | Saiba mais |
 |--------|------|----------|------------|
+| [v2026.12.3](/changelog/2026/12/2026.12.3) | 28/12 | **Catálogo único do MCP** — Claude, Cursor ou outra IA opera tarefas, financeiro, inbox e os demais módulos de negócio | [Servidor MCP](/guide/integrations/mcp) |
 | [v2026.12.2](/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor ou outra IA acessa agenda, chats e CRM com login OAuth | [Servidor MCP](/guide/integrations/mcp) |
 | [v2026.12.1](/changelog/2026/12/2026.12.1) | 21/12 | **Horário de acesso** — o usuário só usa a organização no intervalo definido; fora dele não recebe notificação | [Configurações](/guide/settings/#horario-de-acesso) |
 | [v2026.11.6](/changelog/2026/11/2026.11.6) | 23/11 | **Pasta compartilhada** — a equipe envia, organiza e abre arquivos do atendimento no mesmo lugar | [Pasta compartilhada](/guide/files/shared-folder) |
@@ -29,7 +30,6 @@ As **20 releases mais recentes** (mais nova primeiro):
 | [v2026.10.28](/changelog/2026/10/2026.10.28) | 23/10 | **Grupos nos filtros rápidos** — submenu de um nível; o grupo só abre, o item de dentro recorta a fila | [Filtros](/guide/chat/filters#grupos-nos-filtros-rapidos) |
 | [v2026.10.27](/changelog/2026/10/2026.10.27) | 23/10 | **Canal, filtros e preço nos clientes por anúncio** — agrupar por canal; filtrar por tag e canal; valor na lista | [UTM](/guide/utm/#clientes-por-anuncio) |
 | [v2026.10.26](/changelog/2026/10/2026.10.26) | 23/10 | **Conteúdo de mensagens apagadas** — o texto original no histórico, esmaecido, se a organização ligar | [Chat](/guide/chat/interface#mensagens-apagadas) |
-| [v2026.10.25](/changelog/2026/10/2026.10.25) | 14/10 | **Tempo médio de resposta por atendente** — a média de cada pessoa no período, em Relatórios | [Relatórios](/guide/reports/#tempo-medio-de-resposta) |
 [Ver todas as releases de dezembro →](/changelog/2026/12/)
 
 ## Onde navegar
