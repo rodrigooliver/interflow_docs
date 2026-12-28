@@ -27,7 +27,7 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 | Leer clientes / Leer agenda | Búsqueda de clientes y consulta de la agenda |
 | Crear clientes / Crear y modificar citas | Alta de clientes y cambios en la agenda |
 | Leer conversaciones | Ver el chat vinculado a la cita y los mensajes de la revisión del embudo |
-| Enviar mensajes en los chats | Enviar texto a los citados que ya tienen conversación |
+| Enviar mensajes en los chats | Enviar texto a los citados, incluso creando el chat por el número |
 | Revisar embudo y conversaciones | Listar embudos y revisar clientes de una etapa |
 | Mover clientes en el embudo | Cambiar la etapa después de la revisión |
 
@@ -41,9 +41,10 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 | `list_appointments` / `get_appointment` | Lista y consulta citas |
 | `create_appointment` / `reschedule_appointment` | Crea o reagenda |
 | `update_appointment_status` / `cancel_appointment` | Confirma, concluye, marca falta o cancela |
-| `list_appointment_chats` | Lista citados y el chat vinculado. Período: `today`, `tomorrow`, `this_week`, `next_week`, o `start_date`/`end_date`. Estado predeterminado: `scheduled` y `confirmed` |
-| `send_appointment_message` | Envía texto al chat de una cita |
-| `send_appointment_messages` | Vista previa y envío masivo a citados con chat. Solo envía con `confirm=true` |
+| `list_appointment_chats` | Lista citados, el chat vinculado y si se puede crear conversación por el teléfono. Período: `today`, `tomorrow`, `this_week`, `next_week`, o `start_date`/`end_date`. Estado predeterminado: `scheduled` y `confirmed` |
+| `list_whatsapp_channels` | Lista los canales de WhatsApp conectados que el miembro puede usar para iniciar conversación |
+| `send_appointment_message` | Envía texto al cliente de la cita. Sin chat, pide `channel_id` y reutiliza una conversación abierta de ese número |
+| `send_appointment_messages` | Vista previa y envío masivo. Sin chat, exige `channel_id`. Solo envía con `confirm=true` |
 | `list_funnels` | Lista embudos y etapas del CRM |
 | `review_funnel_stage` | Revisa hasta 10 clientes de una etapa, con mensajes recientes recortados. Use `next_cursor` para el siguiente lote |
 | `move_funnel_customer` | Mueve un cliente de etapa |
@@ -51,10 +52,11 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 
 ## Mensaje a los citados
 
-Pida, por ejemplo, avisar a los clientes de mañana. La IA lista quién tiene chat, muestra la vista previa y solo envía después de la confirmación.
+Pida, por ejemplo, avisar a los clientes de mañana. La IA lista quién tiene chat y quién no, muestra la vista previa y solo envía después de la confirmación.
 
-- Solo entra quien ya tiene conversación vinculada
-- Sin chat, el destinatario se omite
+- Si ya existe una conversación abierta para el número, se reutiliza aunque no esté vinculada a la cita
+- Sin chat, la IA lista los canales de WhatsApp y pregunta por cuál enviar
+- Con el canal elegido, el chat se crea con el teléfono del cliente
 - En WhatsApp Oficial, el texto libre depende de la ventana de 24 horas
 - El período usa el huso de la agenda
 

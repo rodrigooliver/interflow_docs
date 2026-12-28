@@ -27,7 +27,7 @@ If the connection already existed, authorize again to unlock chats and CRM.
 | Read customers / Read calendar | Customer search and calendar lookup |
 | Create customers / Create and update appointments | Customer records and calendar changes |
 | Read conversations | See the chat linked to an appointment and the messages used in funnel review |
-| Send chat messages | Send text to scheduled customers who already have a conversation |
+| Send chat messages | Send text to scheduled customers, including creating a chat from the phone number |
 | Review funnel and conversations | List funnels and review customers in a stage |
 | Move customers in the funnel | Change the stage after review |
 
@@ -41,9 +41,10 @@ If the connection already existed, authorize again to unlock chats and CRM.
 | `list_appointments` / `get_appointment` | List and read appointments |
 | `create_appointment` / `reschedule_appointment` | Create or reschedule |
 | `update_appointment_status` / `cancel_appointment` | Confirm, complete, mark no-show, or cancel |
-| `list_appointment_chats` | List scheduled customers and the linked chat. Period: `today`, `tomorrow`, `this_week`, `next_week`, or `start_date`/`end_date`. Default status: `scheduled` and `confirmed` |
-| `send_appointment_message` | Send text to one appointment chat |
-| `send_appointment_messages` | Preview and bulk-send to scheduled customers with a chat. Sends only with `confirm=true` |
+| `list_appointment_chats` | List scheduled customers, the linked chat, and whether a chat can be created from the phone. Period: `today`, `tomorrow`, `this_week`, `next_week`, or `start_date`/`end_date`. Default status: `scheduled` and `confirmed` |
+| `list_whatsapp_channels` | List connected WhatsApp channels this member can use to start a conversation |
+| `send_appointment_message` | Send text to the appointment customer. Without a chat, pass `channel_id` and reuse an open chat for that number |
+| `send_appointment_messages` | Preview and bulk-send. Without a chat, `channel_id` is required. Sends only with `confirm=true` |
 | `list_funnels` | List CRM funnels and stages |
 | `review_funnel_stage` | Review up to 10 customers in a stage, with clipped recent messages. Use `next_cursor` for the next batch |
 | `move_funnel_customer` | Move one customer to another stage |
@@ -51,10 +52,11 @@ If the connection already existed, authorize again to unlock chats and CRM.
 
 ## Message scheduled customers
 
-Ask, for example, to notify tomorrow's customers. The AI lists who has a chat, shows a preview, and sends only after confirmation.
+Ask, for example, to notify tomorrow's customers. The AI lists who has a chat and who does not, shows a preview, and sends only after confirmation.
 
-- Only customers who already have a linked conversation are included
-- Customers without a chat are skipped
+- An open conversation for that number is reused even when it is not linked to the appointment
+- Without a chat, the AI lists WhatsApp channels and asks which one to use
+- After the channel is chosen, the chat is created from the customer phone
 - Official WhatsApp free text depends on the 24-hour window
 - The period uses the calendar timezone
 

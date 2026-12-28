@@ -27,7 +27,7 @@ Se a conexão já existia, autorize de novo para liberar chats e CRM.
 | Ler clientes / Ler agenda | Busca de clientes e consulta da agenda |
 | Criar clientes / Criar e alterar agendamentos | Cadastro e mudanças na agenda |
 | Ler conversas | Ver o chat vinculado ao agendamento e as mensagens da revisão de funil |
-| Enviar mensagens nos chats | Mandar texto para os agendados com conversa |
+| Enviar mensagens nos chats | Mandar texto para os agendados, inclusive criando o chat pelo número |
 | Revisar funil e conversas | Listar funis e revisar clientes de um estágio |
 | Mover clientes no funil | Mudar o estágio depois da revisão |
 
@@ -41,9 +41,10 @@ Se a conexão já existia, autorize de novo para liberar chats e CRM.
 | `list_appointments` / `get_appointment` | Lista e consulta agendamentos |
 | `create_appointment` / `reschedule_appointment` | Cria ou reagenda |
 | `update_appointment_status` / `cancel_appointment` | Confirma, conclui, marca falta ou cancela |
-| `list_appointment_chats` | Lista agendados e o chat vinculado. Período: `today`, `tomorrow`, `this_week`, `next_week`, ou `start_date`/`end_date`. Status padrão: `scheduled` e `confirmed` |
-| `send_appointment_message` | Envia texto no chat de um agendamento |
-| `send_appointment_messages` | Prévia e envio em lote para os agendados com chat. Só dispara com `confirm=true` |
+| `list_appointment_chats` | Lista agendados, o chat vinculado e se dá para criar conversa pelo telefone. Período: `today`, `tomorrow`, `this_week`, `next_week`, ou `start_date`/`end_date`. Status padrão: `scheduled` e `confirmed` |
+| `list_whatsapp_channels` | Lista os canais de WhatsApp conectados que o membro pode usar para iniciar conversa |
+| `send_appointment_message` | Envia texto ao cliente do agendamento. Sem chat, pede `channel_id` e reutiliza conversa aberta do número |
+| `send_appointment_messages` | Prévia e envio em lote. Sem chat, exige `channel_id`. Só dispara com `confirm=true` |
 | `list_funnels` | Lista funis e estágios do CRM |
 | `review_funnel_stage` | Revisa até 10 clientes de um estágio, com mensagens recentes recortadas. Use `next_cursor` para o próximo lote |
 | `move_funnel_customer` | Move um cliente de estágio |
@@ -51,10 +52,11 @@ Se a conexão já existia, autorize de novo para liberar chats e CRM.
 
 ## Mensagem para os agendados
 
-Peça, por exemplo, para avisar os clientes de amanhã. A IA lista quem tem chat, mostra a prévia e só envia depois da confirmação.
+Peça, por exemplo, para avisar os clientes de amanhã. A IA lista quem tem chat e quem ainda não tem, mostra a prévia e só envia depois da confirmação.
 
-- Só entra quem já tem conversa vinculada
-- Sem chat, o destinatário é pulado
+- Se já existir conversa aberta para o número, ela é reutilizada mesmo sem vínculo no agendamento
+- Sem chat, a IA lista os canais de WhatsApp e pergunta por qual enviar
+- Com o canal escolhido, o chat é criado pelo telefone do cliente
 - No WhatsApp Oficial, texto livre depende da janela de 24h
 - O período usa o fuso da agenda
 
