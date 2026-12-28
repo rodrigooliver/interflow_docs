@@ -35,19 +35,20 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 
 | Herramienta | Qué hace |
 |-------------|----------|
+| `get_current_user` | Muestra el miembro conectado, el rol, el `provider_id` y si ve toda la agenda |
 | `search_customers` / `get_customer` / `create_customer` | Busca, consulta y crea clientes |
 | `list_schedules` / `list_services` / `list_providers` / `list_locations` | Lista agendas y cadastros |
-| `list_available_slots` | Calcula horarios libres |
-| `list_appointments` / `get_appointment` | Lista y consulta citas |
-| `create_appointment` / `reschedule_appointment` | Crea o reagenda |
-| `update_appointment_status` / `cancel_appointment` | Confirma, concluye, marca falta o cancela |
+| `list_available_slots` | Calcula horarios libres. Si no hay cupo, devuelve `reason`: `sem_horario_configurado`, `dia_lotado` o `agenda_fechada` |
+| `list_appointments` / `get_appointment` | Lista y consulta citas. Fechas en `YYYY-MM-DD`, inclusivas, en el huso de la agenda. Acepta `page`, `order` y `mine` |
+| `create_appointment` / `reschedule_appointment` | Crea o reagenda. Fuera del horario, solo sigue con `force=true`. La respuesta dice si el cliente fue avisado |
+| `update_appointment_status` / `cancel_appointment` | Confirma, concluye, marca falta o cancela, e informa si el cliente fue avisado |
 | `list_appointment_chats` | Lista citados, el chat vinculado y si se puede crear conversación por el teléfono. Período: `today`, `tomorrow`, `this_week`, `next_week`, o `start_date`/`end_date`. Estado predeterminado: `scheduled` y `confirmed` |
-| `list_whatsapp_channels` | Lista los canales de WhatsApp conectados que el miembro puede usar para iniciar conversación |
+| `list_whatsapp_channels` | Lista canales de WhatsApp, incluso desconectados, con orientación para reconectar |
 | `send_appointment_message` | Envía texto al cliente de la cita. Sin chat, pide `channel_id` y reutiliza una conversación abierta de ese número |
 | `send_appointment_messages` | Vista previa y envío masivo. Sin chat, exige `channel_id`. Solo envía con `confirm=true` |
 | `list_funnels` | Lista embudos y etapas del CRM |
 | `review_funnel_stage` | Revisa hasta 10 clientes de una etapa, con mensajes recientes recortados. Use `next_cursor` para el siguiente lote |
-| `move_funnel_customer` | Mueve un cliente de etapa |
+| `move_funnel_customer` | Vista previa y movimiento de un cliente. Solo mueve con `confirm=true` |
 | `move_funnel_customers` | Vista previa y movimiento de hasta 10 clientes. Solo mueve con `confirm=true` |
 
 ## Mensaje a los citados

@@ -35,19 +35,20 @@ If the connection already existed, authorize again to unlock chats and CRM.
 
 | Tool | Purpose |
 |------|---------|
+| `get_current_user` | Show the connected member, role, `provider_id`, and whether they can see every appointment |
 | `search_customers` / `get_customer` / `create_customer` | Search, read, and create customers |
 | `list_schedules` / `list_services` / `list_providers` / `list_locations` | List calendars and related records |
-| `list_available_slots` | Compute free times |
-| `list_appointments` / `get_appointment` | List and read appointments |
-| `create_appointment` / `reschedule_appointment` | Create or reschedule |
-| `update_appointment_status` / `cancel_appointment` | Confirm, complete, mark no-show, or cancel |
+| `list_available_slots` | Compute free times. When none remain, returns `reason`: `sem_horario_configurado`, `dia_lotado`, or `agenda_fechada` |
+| `list_appointments` / `get_appointment` | List and read appointments. Dates use `YYYY-MM-DD`, inclusive, in the schedule timezone. Supports `page`, `order`, and `mine` |
+| `create_appointment` / `reschedule_appointment` | Create or reschedule. Outside working hours, continues only with `force=true`. The response says whether the customer was notified |
+| `update_appointment_status` / `cancel_appointment` | Confirm, complete, mark no-show, or cancel, and report whether the customer was notified |
 | `list_appointment_chats` | List scheduled customers, the linked chat, and whether a chat can be created from the phone. Period: `today`, `tomorrow`, `this_week`, `next_week`, or `start_date`/`end_date`. Default status: `scheduled` and `confirmed` |
-| `list_whatsapp_channels` | List connected WhatsApp channels this member can use to start a conversation |
+| `list_whatsapp_channels` | List WhatsApp channels, including disconnected ones, with reconnect guidance |
 | `send_appointment_message` | Send text to the appointment customer. Without a chat, pass `channel_id` and reuse an open chat for that number |
 | `send_appointment_messages` | Preview and bulk-send. Without a chat, `channel_id` is required. Sends only with `confirm=true` |
 | `list_funnels` | List CRM funnels and stages |
 | `review_funnel_stage` | Review up to 10 customers in a stage, with clipped recent messages. Use `next_cursor` for the next batch |
-| `move_funnel_customer` | Move one customer to another stage |
+| `move_funnel_customer` | Preview and move one customer. Moves only with `confirm=true` |
 | `move_funnel_customers` | Preview and move up to 10 customers. Moves only with `confirm=true` |
 
 ## Message scheduled customers

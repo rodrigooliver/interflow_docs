@@ -35,19 +35,20 @@ Se a conexão já existia, autorize de novo para liberar chats e CRM.
 
 | Ferramenta | O que faz |
 |------------|-----------|
+| `get_current_user` | Mostra o membro conectado, o papel, o `provider_id` e se vê toda a agenda |
 | `search_customers` / `get_customer` / `create_customer` | Busca, consulta e cria cliente |
 | `list_schedules` / `list_services` / `list_providers` / `list_locations` | Lista agendas e cadastros |
-| `list_available_slots` | Calcula horários livres |
-| `list_appointments` / `get_appointment` | Lista e consulta agendamentos |
-| `create_appointment` / `reschedule_appointment` | Cria ou reagenda |
-| `update_appointment_status` / `cancel_appointment` | Confirma, conclui, marca falta ou cancela |
+| `list_available_slots` | Calcula horários livres. Sem vaga, devolve `reason`: `sem_horario_configurado`, `dia_lotado` ou `agenda_fechada` |
+| `list_appointments` / `get_appointment` | Lista e consulta agendamentos. Datas em `YYYY-MM-DD`, inclusivas, no fuso da agenda. Aceita `page`, `order` e `mine` |
+| `create_appointment` / `reschedule_appointment` | Cria ou reagenda. Fora do expediente, só segue com `force=true`. A resposta diz se o cliente foi avisado |
+| `update_appointment_status` / `cancel_appointment` | Confirma, conclui, marca falta ou cancela, e informa se o cliente foi avisado |
 | `list_appointment_chats` | Lista agendados, o chat vinculado e se dá para criar conversa pelo telefone. Período: `today`, `tomorrow`, `this_week`, `next_week`, ou `start_date`/`end_date`. Status padrão: `scheduled` e `confirmed` |
-| `list_whatsapp_channels` | Lista os canais de WhatsApp conectados que o membro pode usar para iniciar conversa |
+| `list_whatsapp_channels` | Lista canais de WhatsApp, inclusive desconectados, com orientação para reconectar |
 | `send_appointment_message` | Envia texto ao cliente do agendamento. Sem chat, pede `channel_id` e reutiliza conversa aberta do número |
 | `send_appointment_messages` | Prévia e envio em lote. Sem chat, exige `channel_id`. Só dispara com `confirm=true` |
 | `list_funnels` | Lista funis e estágios do CRM |
 | `review_funnel_stage` | Revisa até 10 clientes de um estágio, com mensagens recentes recortadas. Use `next_cursor` para o próximo lote |
-| `move_funnel_customer` | Move um cliente de estágio |
+| `move_funnel_customer` | Prévia e movimento de um cliente. Só move com `confirm=true` |
 | `move_funnel_customers` | Prévia e movimento em lote de até 10 clientes. Só move com `confirm=true` |
 
 ## Mensagem para os agendados
