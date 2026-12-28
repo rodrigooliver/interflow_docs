@@ -14,11 +14,11 @@ Conexiones autorizadas: **Configuración → Conexiones MCP**
 1. En el cliente MCP, agregue un servidor remoto con `https://v1.api.interflow.chat/mcp` (o la URL de su API + `/mcp`)
 2. El cliente abre el inicio de sesión de Interflow
 3. Elija la organización y los permisos
-4. La lectura de clientes y agenda viene marcada; chats, CRM y escritura solo entran si usted los autoriza
+4. La lectura de clientes y agenda viene marcada; chats, CRM, tareas, finanzas y los demás módulos solo entran si usted los autoriza
 
 La IA actúa como el miembro que autorizó. Quien no tiene **Ver todos los agendamientos** ve solo su propia agenda. Quien no ve todos los clientes solo revisa los suyos en el embudo. Quien no ve todos los chats solo lee y envía en las conversaciones a las que ya tiene acceso.
 
-Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
+Si la conexión ya existía, autorice de nuevo para liberar chats, CRM y los nuevos módulos.
 
 ## Permisos
 
@@ -30,6 +30,13 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 | Enviar mensajes en los chats | Enviar texto a los citados, incluso creando el chat por el número |
 | Revisar embudo y conversaciones | Listar embudos y revisar clientes de una etapa |
 | Mover clientes en el embudo | Cambiar la etapa después de la revisión |
+| Leer / modificar tareas | Consultar, crear, editar y eliminar tareas |
+| Leer / modificar finanzas | Consultar cajas, lanzamientos e informes; la escritura pide confirmación |
+| Leer / modificar canales | Listar canales e iniciar, desconectar o eliminar una conexión |
+| Leer / modificar flujos | Listar, crear y guardar el borrador de un flujo |
+| Leer / modificar agentes | Listar, crear y editar agentes de IA |
+| Leer / invitar miembros | Consultar miembros y enviar invitación |
+| Leer / crear solicitudes | Consultar y abrir una solicitud de implantación |
 
 ## Herramientas
 
@@ -50,6 +57,18 @@ Si la conexión ya existía, autorice de nuevo para liberar chats y CRM.
 | `review_funnel_stage` | Revisa hasta 10 clientes de una etapa, con mensajes recientes recortados. Use `next_cursor` para el siguiente lote |
 | `move_funnel_customer` | Vista previa y movimiento de un cliente. Solo mueve con `confirm=true` |
 | `move_funnel_customers` | Vista previa y movimiento de hasta 10 clientes. Solo mueve con `confirm=true` |
+| `list_customers` / `list_customer_fields` / `update_customer` | Lista clientes y campos, y actualiza la ficha |
+| `list_tags` / `create_tag` / `add_customer_tag` | Tags de la organización y vínculo con el cliente |
+| `list_inbox_chats` / `read_chat` / `send_chat_message` | Bandeja, lectura y envío en el chat |
+| `list_tasks` / `create_task` / `update_task` / `delete_task` | Tareas. La eliminación solo ocurre con `confirm=true` |
+| `finance_list_transactions` / `finance_create_transaction` | Finanzas. Las escrituras piden `confirm=true` |
+| `list_channels` / `disconnect_channel` / `delete_channel` | Canales. Desconectar y eliminar piden `confirm=true` |
+| `list_flows` / `create_flow` / `save_flow_draft` | Flujos. Las escrituras piden `confirm=true` |
+| `list_ai_agents` / `create_ai_agent` / `update_ai_agent` | Agentes de IA |
+| `invite_member` / `send_member_invite` | Invitación de miembro. Solo envía con `confirm=true` |
+| `search_deployments` / `create_deployment` | Solicitudes de implantación |
+
+Las tools de negocio del Copilot entran en este catálogo. Las tools de pantalla, como `read_page` y `click_page`, siguen solo en el Copilot.
 
 ## Mensaje a los citados
 

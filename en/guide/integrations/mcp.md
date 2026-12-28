@@ -14,11 +14,11 @@ Authorized connections: **Settings → MCP connections**
 1. In the MCP client, add a remote server with `https://v1.api.interflow.chat/mcp` (or your API URL + `/mcp`)
 2. The client opens the Interflow login
 3. Choose the organization and permissions
-4. Customer and calendar read access is preselected; chats, CRM, and write access are granted only if you allow them
+4. Customer and calendar read access is preselected; chats, CRM, tasks, finance, and the other modules are granted only if you allow them
 
 The AI acts as the member who authorized it. Members without **View all appointments** see only their own calendar. Members who cannot see all customers only review their own funnel cards. Members who cannot see all chats only read and send in conversations they can already access.
 
-If the connection already existed, authorize again to unlock chats and CRM.
+If the connection already existed, authorize again to unlock chats, CRM, and the new modules.
 
 ## Permissions
 
@@ -30,6 +30,13 @@ If the connection already existed, authorize again to unlock chats and CRM.
 | Send chat messages | Send text to scheduled customers, including creating a chat from the phone number |
 | Review funnel and conversations | List funnels and review customers in a stage |
 | Move customers in the funnel | Change the stage after review |
+| Read / update tasks | Read, create, edit, and delete tasks |
+| Read / update finance | Read accounts, transactions, and reports; writes need confirmation |
+| Read / update channels | List channels and start, disconnect, or delete a connection |
+| Read / update flows | List, create, and save a flow draft |
+| Read / update agents | List, create, and edit AI agents |
+| Read / invite members | Look up members and send an invite |
+| Read / create deployments | Read and open a deployment request |
 
 ## Tools
 
@@ -50,6 +57,18 @@ If the connection already existed, authorize again to unlock chats and CRM.
 | `review_funnel_stage` | Review up to 10 customers in a stage, with clipped recent messages. Use `next_cursor` for the next batch |
 | `move_funnel_customer` | Preview and move one customer. Moves only with `confirm=true` |
 | `move_funnel_customers` | Preview and move up to 10 customers. Moves only with `confirm=true` |
+| `list_customers` / `list_customer_fields` / `update_customer` | List customers and fields, and update the record |
+| `list_tags` / `create_tag` / `add_customer_tag` | Organization tags and customer tag links |
+| `list_inbox_chats` / `read_chat` / `send_chat_message` | Inbox, chat reading, and sending |
+| `list_tasks` / `create_task` / `update_task` / `delete_task` | Tasks. Delete only with `confirm=true` |
+| `finance_list_transactions` / `finance_create_transaction` | Finance. Writes need `confirm=true` |
+| `list_channels` / `disconnect_channel` / `delete_channel` | Channels. Disconnect and delete need `confirm=true` |
+| `list_flows` / `create_flow` / `save_flow_draft` | Flows. Writes need `confirm=true` |
+| `list_ai_agents` / `create_ai_agent` / `update_ai_agent` | AI agents |
+| `invite_member` / `send_member_invite` | Member invite. Sends only with `confirm=true` |
+| `search_deployments` / `create_deployment` | Deployment requests |
+
+Copilot business tools are published in this catalog. Screen tools such as `read_page` and `click_page` stay Copilot-only.
 
 ## Message scheduled customers
 
