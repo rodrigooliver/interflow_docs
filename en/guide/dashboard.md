@@ -6,6 +6,10 @@ Customize your home screen with the most relevant widgets for your daily work.
 
 Interflow's Dashboard is fully customizable for each user. You can choose, reorder, and remove widgets from available modules — CRM, financial, appointments, tasks, and conversations — keeping the most important information right at the entrance to the system.
 
+## First access
+
+Right after onboarding, while there are still no customers and no active conversations, the admin dashboard shows only the next step: connect a channel, create an agent (optional), and open the inbox. Empty funnel, chart, indicators, and lists stay hidden. When the first conversation or customer appears, the full dashboard comes back automatically.
+
 ::: tip Access
 Access the Dashboard via the **home icon** in the left menu.
 :::

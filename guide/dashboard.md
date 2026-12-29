@@ -6,6 +6,10 @@ Personalize sua tela inicial com os widgets mais relevantes para sua rotina de t
 
 O Dashboard da Interflow é totalmente personalizável por cada usuário. Você pode escolher, reordenar e remover widgets dos módulos disponíveis — CRM, financeiro, agendamentos, tarefas e conversas — deixando as informações mais importantes logo na entrada do sistema.
 
+## Primeiro acesso
+
+Logo depois do onboarding, enquanto ainda não há clientes nem conversas ativas, o dashboard do administrador mostra só o próximo passo: conectar canal, criar agente (opcional) e abrir a caixa de entrada. Funil, gráfico, indicadores e listas vazias ficam ocultos. Quando a primeira conversa ou o primeiro cliente aparecer, o dashboard completo volta automaticamente.
+
 ::: tip Acesso
 Acesse o Dashboard pelo **ícone inicial** no menu lateral.
 :::
