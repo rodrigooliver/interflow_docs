@@ -278,6 +278,7 @@ O Construtor de Fluxos oferece diversos tipos de nós organizados por categoria.
 | Nó | Descrição |
 |----|-----------|
 | [Aguardar Resposta](/guide/flows/nodes/input) | Captura texto ou opções do cliente |
+| [Botão Interativo](/guide/flows/nodes/interactive) | Envia lista ou botões e espera a escolha |
 
 #### Nós de Controle
 
@@ -384,4 +385,5 @@ A Interflow oferece templates prontos:
 - [Tipos de Nós em Detalhes](/guide/flows/nodes/)
 - [Nó: Condição](/guide/flows/nodes/condition)
 - [Nó: Aguardar Resposta](/guide/flows/nodes/input)
+- [Nó: Botão Interativo](/guide/flows/nodes/interactive)
 - [Nó: Requisição HTTP](/guide/flows/nodes/request)

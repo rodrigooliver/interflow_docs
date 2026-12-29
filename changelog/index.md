@@ -10,6 +10,8 @@ As **20 releases mais recentes** (mais nova primeiro):
 
 | Versão | Data | Destaque | Saiba mais |
 |--------|------|----------|------------|
+| [v2026.12.5](/changelog/2026/12/2026.12.5) | 29/12 | **Configurações da campanha depois do disparo** — o botão Ver configurações mostra o que foi definido, só para leitura | [Disparos em massa](/guide/chat/bulk-messages) |
+| [v2026.12.4](/changelog/2026/12/2026.12.4) | 29/12 | **Retorno ao botão interativo** — o clique citado volta o fluxo ao nó do menu se a sessão ainda estiver ativa | [Botão Interativo](/guide/flows/nodes/interactive) |
 | [v2026.12.3](/changelog/2026/12/2026.12.3) | 28/12 | **Catálogo único do MCP** — Claude, Cursor ou outra IA opera tarefas, financeiro, inbox e os demais módulos de negócio | [Servidor MCP](/guide/integrations/mcp) |
 | [v2026.12.2](/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor ou outra IA acessa agenda, chats e CRM com login OAuth | [Servidor MCP](/guide/integrations/mcp) |
 | [v2026.12.1](/changelog/2026/12/2026.12.1) | 21/12 | **Horário de acesso** — o usuário só usa a organização no intervalo definido; fora dele não recebe notificação | [Configurações](/guide/settings/#horario-de-acesso) |
@@ -29,7 +31,6 @@ As **20 releases mais recentes** (mais nova primeiro):
 | [v2026.10.29](/changelog/2026/10/2026.10.29) | 27/10 | **Importar extrato** — CSV ou OFX no caixa, com revisão linha a linha | [Importar extrato](/guide/financial/import) |
 | [v2026.10.28](/changelog/2026/10/2026.10.28) | 23/10 | **Grupos nos filtros rápidos** — submenu de um nível; o grupo só abre, o item de dentro recorta a fila | [Filtros](/guide/chat/filters#grupos-nos-filtros-rapidos) |
 | [v2026.10.27](/changelog/2026/10/2026.10.27) | 23/10 | **Canal, filtros e preço nos clientes por anúncio** — agrupar por canal; filtrar por tag e canal; valor na lista | [UTM](/guide/utm/#clientes-por-anuncio) |
-| [v2026.10.26](/changelog/2026/10/2026.10.26) | 23/10 | **Conteúdo de mensagens apagadas** — o texto original no histórico, esmaecido, se a organização ligar | [Chat](/guide/chat/interface#mensagens-apagadas) |
 [Ver todas as releases de dezembro →](/changelog/2026/12/)
 
 ## Onde navegar

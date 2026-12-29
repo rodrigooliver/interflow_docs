@@ -21,6 +21,7 @@ Menú → **Disparos masivos**. Requiere `bulkMessages`.
 3. Si quiere, marque **Etiquetas excluidas** para quien no debe recibir
 4. Configure mensaje/plantilla/flujo e intervalo
 5. Inicie — puede pausar o cancelar después
+6. Después del disparo, use **Ver configuración** en la página de la campaña para revisar público, mensaje, flujo e intervalos. La edición completa queda disponible solo mientras la campaña está en borrador o programada
 
 ## Excluir etiquetas
 

@@ -23,6 +23,7 @@ Nodos para enviar mensajes y contenido al cliente:
 Nodos para capturar respuestas del cliente:
 
 - [Esperar Respuesta (Input)](/es/guide/flows/nodes/input) - Captura texto u opciones
+- [Botón Interactivo](/es/guide/flows/nodes/interactive) - Envía lista o botones y espera la elección
 
 ## Nodos de Control de Flujo
 
@@ -85,6 +86,7 @@ Nodos específicos para el módulo de ventas:
 | Email | Envío | Envía email |
 | Plantilla de WhatsApp | Envío | Envía una plantilla aprobada por canal |
 | Input | Recepción | Espera respuesta |
+| Botón Interactivo | Recepción | Envía lista o botones y espera la elección |
 | Delay | Control | Pausa ejecución |
 | Condición | Control | Ramificación lógica |
 | Random | Control | Distribución aleatoria |

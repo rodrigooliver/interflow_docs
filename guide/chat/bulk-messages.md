@@ -25,6 +25,7 @@ Menu → **Disparos em massa**. Requer módulo/permissão `bulkMessages`.
 7. Configure a mensagem, o template ou o fluxo
 8. Defina o intervalo entre envios (respeite os mínimos do modo)
 9. Inicie a campanha — você pode **pausar** ou **cancelar** depois
+10. Depois do disparo, use **Ver configurações** na página da campanha para conferir público, mensagem, fluxo e intervalos. A edição completa fica disponível só enquanto a campanha está em rascunho ou agendada
 
 ## Excluir tags
 

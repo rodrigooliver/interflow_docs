@@ -23,6 +23,7 @@ Nós para enviar mensagens e conteúdo ao cliente:
 Nós para capturar respostas do cliente:
 
 - [Aguardar Resposta (Input)](/guide/flows/nodes/input) - Captura texto ou opções
+- [Botão Interativo](/guide/flows/nodes/interactive) - Envia lista ou botões e espera a escolha
 
 ## Nós de Controle de Fluxo
 
@@ -86,6 +87,7 @@ Nós específicos para o módulo de vendas:
 | Email | Envio | Envia email |
 | Template WhatsApp | Envio | Envia template aprovado por canal |
 | Input | Recebimento | Aguarda resposta |
+| Botão Interativo | Recebimento | Envia lista ou botões e espera a escolha |
 | Delay | Controle | Pausa execução |
 | Condição | Controle | Ramificação lógica |
 | Random | Controle | Distribuição aleatória |

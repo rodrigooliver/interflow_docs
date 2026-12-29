@@ -6,13 +6,17 @@ Actualizaciones de diciembre de 2026.
 
 | Versión | Fecha | Destacados |
 |---------|-------|------------|
+| [2026.12.5](/es/changelog/2026/12/2026.12.5) | 29/12 | **Configuración de la campaña después del disparo** — Ver configuración muestra lo definido, solo lectura |
+| [2026.12.4](/es/changelog/2026/12/2026.12.4) | 29/12 | **Retorno al botón interactivo** — el clic citado vuelve el flujo al nodo del menú si la sesión sigue activa |
 | [2026.12.3](/es/changelog/2026/12/2026.12.3) | 28/12 | **Catálogo único del MCP** — Claude, Cursor u otra IA opera tareas, finanzas, bandeja y los demás módulos de negocio |
 | [2026.12.2](/es/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor u otra IA accede a agenda, chats y CRM con inicio de sesión OAuth |
 | [2026.12.1](/es/changelog/2026/12/2026.12.1) | 21/12 | **Horario de acceso** — el usuario solo usa la organización en el intervalo definido; fuera de él no recibe notificaciones |
 
 ## Resumen del mes
 
-### Nuevas funcionalidades (5)
+### Nuevas funcionalidades (7)
+- **Configuración de la campaña después del disparo** (v2026.12.5) — Ver configuración muestra lo definido, solo lectura
+- **Retorno al botón interactivo** (v2026.12.4) — el clic citado vuelve el flujo al nodo del menú si la sesión sigue activa
 - **Catálogo único del MCP** (v2026.12.3) — Copilot y MCP comparten las tools de negocio, con nuevos módulos y confirmación
 - **Servidor MCP** (v2026.12.2) — conexión con inicio de sesión OAuth para clientes, agenda, chats y CRM
 - **Mensaje a los citados** (v2026.12.2) — la IA avisa a quien ya tiene chat, después de la confirmación
@@ -27,4 +31,4 @@ Actualizaciones de diciembre de 2026.
 
 ---
 
-**Total**: 3 lanzamientos, 5 funcionalidades, 4 correcciones
+**Total**: 5 lanzamientos, 7 funcionalidades, 4 correcciones

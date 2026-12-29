@@ -21,6 +21,7 @@ Sidebar → **Bulk messages**. Requires `bulkMessages`.
 3. Optionally mark **Excluded tags** so those contacts do not receive the send
 4. Configure message/template/flow and interval
 5. Start — you can pause or cancel later
+6. After the send starts, use **View settings** on the campaign page to review audience, message, flow, and intervals. Full editing stays available only while the campaign is a draft or scheduled
 
 ## Exclude tags
 

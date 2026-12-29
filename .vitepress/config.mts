@@ -92,6 +92,7 @@ function getSidebar(lang: string = '') {
               { text: lang === 'en' ? 'Send Email' : lang === 'es' ? 'Enviar Email' : 'Enviar Email', link: `${prefix}/guide/flows/nodes/email` },
               { text: lang === 'en' ? 'WhatsApp Template' : lang === 'es' ? 'Plantilla de WhatsApp' : 'Template do WhatsApp', link: `${prefix}/guide/flows/nodes/whatsapp-template` },
               { text: 'Input', link: `${prefix}/guide/flows/nodes/input` },
+              { text: lang === 'en' ? 'Interactive Button' : lang === 'es' ? 'Botón Interactivo' : 'Botão Interativo', link: `${prefix}/guide/flows/nodes/interactive` },
               { text: 'Delay', link: `${prefix}/guide/flows/nodes/delay` },
               { text: lang === 'en' ? 'Variable' : lang === 'es' ? 'Variable' : 'Variável', link: `${prefix}/guide/flows/nodes/variable` },
               { text: lang === 'en' ? 'Condition' : lang === 'es' ? 'Condición' : 'Condição', link: `${prefix}/guide/flows/nodes/condition` },
@@ -401,6 +402,7 @@ function getSidebar(lang: string = '') {
             collapsed: false,
             items: [
               { text: lang === 'en' ? 'Overview' : lang === 'es' ? 'Resumen' : 'Resumo', link: `${prefix}/changelog/2026/12/` },
+              { text: 'v2026.12.4', link: `${prefix}/changelog/2026/12/2026.12.4` },
               { text: 'v2026.12.3', link: `${prefix}/changelog/2026/12/2026.12.3` },
               { text: 'v2026.12.2', link: `${prefix}/changelog/2026/12/2026.12.2` },
               { text: 'v2026.12.1', link: `${prefix}/changelog/2026/12/2026.12.1` },

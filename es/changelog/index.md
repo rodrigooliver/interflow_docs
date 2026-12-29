@@ -10,6 +10,8 @@ Las **20 releases más recientes** (la más nueva primero):
 
 | Versión | Fecha | Destacado | Más info |
 |---------|-------|-----------|----------|
+| [v2026.12.5](/es/changelog/2026/12/2026.12.5) | 29/12 | **Configuración de la campaña después del disparo** — Ver configuración muestra lo definido, solo lectura | [Disparos masivos](/es/guide/chat/bulk-messages) |
+| [v2026.12.4](/es/changelog/2026/12/2026.12.4) | 29/12 | **Retorno al botón interactivo** — el clic citado vuelve el flujo al nodo del menú si la sesión sigue activa | [Botón Interactivo](/es/guide/flows/nodes/interactive) |
 | [v2026.12.3](/es/changelog/2026/12/2026.12.3) | 28/12 | **Catálogo único del MCP** — Claude, Cursor u otra IA opera tareas, finanzas, bandeja y los demás módulos de negocio | [Servidor MCP](/es/guide/integrations/mcp) |
 | [v2026.12.2](/es/changelog/2026/12/2026.12.2) | 28/12 | **Servidor MCP** — Claude, Cursor u otra IA accede a agenda, chats y CRM con inicio de sesión OAuth | [Servidor MCP](/es/guide/integrations/mcp) |
 | [v2026.12.1](/es/changelog/2026/12/2026.12.1) | 21/12 | **Horario de acceso** — el usuario solo usa la organización en el intervalo definido; fuera de él no recibe notificaciones | [Configuración](/es/guide/settings/#horario-de-acceso) |
@@ -29,7 +31,6 @@ Las **20 releases más recientes** (la más nueva primero):
 | [v2026.10.29](/es/changelog/2026/10/2026.10.29) | 27/10 | **Importar extracto** — CSV u OFX en la caja, con revisión línea a línea | [Importar extracto](/es/guide/financial/import) |
 | [v2026.10.28](/es/changelog/2026/10/2026.10.28) | 23/10 | **Grupos en los filtros rápidos** — submenú de un nivel; el grupo solo abre, el ítem de dentro recorta la cola | [Filtros](/es/guide/chat/filters#grupos-en-los-filtros-rapidos) |
 | [v2026.10.27](/es/changelog/2026/10/2026.10.27) | 23/10 | **Canal, filtros y precio en clientes por anuncio** — agrupar por canal; filtrar por tag y canal; valor en la lista | [UTM](/es/guide/utm/#clientes-por-anuncio) |
-| [v2026.10.26](/es/changelog/2026/10/2026.10.26) | 23/10 | **Contenido de mensajes eliminados** — el texto original en el historial, desvanecido, si la organización lo activa | [Chat](/es/guide/chat/interface#mensajes-eliminados) |
 [Ver todas las releases de diciembre →](/es/changelog/2026/12/)
 
 ## Dónde navegar

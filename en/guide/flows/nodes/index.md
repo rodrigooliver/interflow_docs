@@ -23,6 +23,7 @@ Nodes for sending messages and content to customers:
 Nodes for capturing customer responses:
 
 - [Wait for Response (Input)](/en/guide/flows/nodes/input) - Captures text or options
+- [Interactive Button](/en/guide/flows/nodes/interactive) - Sends a list or buttons and waits for the choice
 
 ## Flow Control Nodes
 
@@ -85,6 +86,7 @@ Nodes specific to the sales module:
 | Email | Sending | Sends email |
 | WhatsApp Template | Sending | Sends an approved template by channel |
 | Input | Receiving | Waits for response |
+| Interactive Button | Receiving | Sends a list or buttons and waits for the choice |
 | Delay | Control | Pauses execution |
 | Condition | Control | Logical branching |
 | Random | Control | Random distribution |

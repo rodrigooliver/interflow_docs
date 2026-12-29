@@ -10,6 +10,8 @@ The **20 most recent releases** (newest first):
 
 | Version | Date | Highlight | Learn more |
 |---------|------|-----------|------------|
+| [v2026.12.5](/en/changelog/2026/12/2026.12.5) | Dec 29 | **Campaign settings after the send starts** — View settings shows what was configured, read-only | [Bulk messages](/en/guide/chat/bulk-messages) |
+| [v2026.12.4](/en/changelog/2026/12/2026.12.4) | Dec 29 | **Return to the interactive button** — a quoted tap sends the flow back to the menu node if the session is still active | [Interactive Button](/en/guide/flows/nodes/interactive) |
 | [v2026.12.3](/en/changelog/2026/12/2026.12.3) | Dec 28 | **Shared MCP catalog** — Claude, Cursor, or another AI operates tasks, finance, inbox, and the other business modules | [MCP server](/en/guide/integrations/mcp) |
 | [v2026.12.2](/en/changelog/2026/12/2026.12.2) | Dec 28 | **MCP server** — Claude, Cursor, or another AI accesses calendar, chats, and CRM with OAuth login | [MCP server](/en/guide/integrations/mcp) |
 | [v2026.12.1](/en/changelog/2026/12/2026.12.1) | Dec 21 | **Access hours** — the user may use the organization only in the set interval; outside it they get no notifications | [Settings](/en/guide/settings/#access-hours) |
@@ -29,7 +31,6 @@ The **20 most recent releases** (newest first):
 | [v2026.10.29](/en/changelog/2026/10/2026.10.29) | Oct 27 | **Import a statement** — CSV or OFX onto the register, reviewed line by line | [Import a statement](/en/guide/financial/import) |
 | [v2026.10.28](/en/changelog/2026/10/2026.10.28) | Oct 23 | **Groups on quick filters** — one-level submenu; the group only opens, the inner item cuts the queue | [Filters](/en/guide/chat/filters#groups-on-quick-filters) |
 | [v2026.10.27](/en/changelog/2026/10/2026.10.27) | Oct 23 | **Channel, filters, and sale price on customers by ad** — group by channel; filter by tag and channel; value on the list | [UTM](/en/guide/utm/#customers-by-ad) |
-| [v2026.10.26](/en/changelog/2026/10/2026.10.26) | Oct 23 | **Deleted message content** — original text in the history, faded, if the organization turns it on | [Chat](/en/guide/chat/interface#deleted-messages) |
 [See all December releases →](/en/changelog/2026/12/)
 
 ## Where to browse
